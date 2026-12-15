@@ -1,0 +1,9 @@
+# Development instructions
+
+## Mandatory shared Sachssoft C# standard
+
+- Read and follow the current [Sasogine AGENTS.md](https://github.com/sachssoft/Sasogine/blob/main/AGENTS.md), [CODING_STYLE.md](https://github.com/sachssoft/Sasogine/blob/main/CODING_STYLE.md), [PROGRAMMING_ARCHITECTURE_GUIDELINES_EN.md](https://github.com/sachssoft/Sasogine/blob/main/PROGRAMMING_ARCHITECTURE_GUIDELINES_EN.md) and [PROJECT_STRUCTURE_GUIDELINES_EN.md](https://github.com/sachssoft/Sasogine/blob/main/PROJECT_STRUCTURE_GUIDELINES_EN.md) before writing or editing handwritten C#. The transferable rules are mandatory regardless of whether this project depends on Sasogine. Engine-specific rules apply only where relevant. Preserve existing behavior, architecture, dependency boundaries and stricter project-specific rules.
+- Declare exactly one field or constant per declaration, including readonly fields; never combine fields with commas. A single readable initializer expression may remain on one line even when it references multiple symbols. Follow the mandatory member order, safe field grouping and sorting, multiline property accessors, whitespace and complete English XML documentation, including non-public members.
+- At most one independent named type per handwritten C# file. Each top-level class, struct, record, interface, enum and delegate has its own appropriately named file. Genuine nested types are allowed within their owning type; never use artificial nesting to bypass the rule. Preserve compiler- and source-generator-required declarations and generated/third-party files; this does not authorize handwritten partial-type splitting.
+- Apply these rules to new and edited code; resolve violations in affected files without changing behavior or performing unrelated bulk refactoring. Report correctness-related exceptions and unavailable validation. This standard does not authorize changes to Sasogine or other repositories. Never modify backup branches.
+
