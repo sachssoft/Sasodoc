@@ -7,3 +7,12 @@
 - At most one independent named type per handwritten C# file. Each top-level class, struct, record, interface, enum and delegate has its own appropriately named file. Genuine nested types are allowed within their owning type; never use artificial nesting to bypass the rule. Preserve compiler- and source-generator-required declarations and generated/third-party files; this does not authorize handwritten partial-type splitting.
 - Apply these rules to new and edited code; resolve violations in affected files without changing behavior or performing unrelated bulk refactoring. Report correctness-related exceptions and unavailable validation. This standard does not authorize changes to Sasogine or other repositories. Never modify backup branches.
 
+## Mandatory Commands and Requests architecture
+
+- Use Commands and Requests as the mandatory architecture wherever application actions and component interactions exist. Bind UI actions to existing commands and use CanExecute for availability where supported.
+- Route state-changing requests across component boundaries through the established Request mechanism; the receiving component or service owns execution and state. Do not directly mutate another component's state or bypass commands from UI handlers.
+- Use events or existing notifications to report completed state changes, not as substitutes for requests. Keep request subscriptions scoped to the component lifecycle.
+- Keep scenes focused on composition, registration, coordination and lifecycle. Place domain logic in responsible components and services.
+- Ordinary internal methods and read-only queries remain permitted. Do not introduce messaging for local implementation details or per-frame calculations.
+- Reuse the existing framework command and request infrastructure (Sasogine/Sasopuls where applicable); do not introduce parallel infrastructure or unnecessary dependencies. Preserve Native AOT compatibility where required.
+- Apply these rules to all new and modified code; refactor existing violations in the authorized scope before extending affected functionality. Do not run builds or tests without explicit approval.
