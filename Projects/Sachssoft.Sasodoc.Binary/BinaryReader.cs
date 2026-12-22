@@ -107,7 +107,7 @@ public class BinaryReader : FormatReader<BinaryReader>
     public override TEnum ReadEnum<TEnum>(DataIdentifier identifier, TEnum fallback = default)
     {
         var entry = Find(identifier, BinaryValueType.Enum);
-        return entry?.Value is string value && Enum.TryParse<TEnum>(value, true, out var result) ? result : fallback;
+        return entry?.Value is string value && Enum.TryParse<TEnum>(value, true, out var result) && (Enum.IsDefined(result) || typeof(TEnum).IsDefined(typeof(FlagsAttribute), false)) ? result : fallback;
     }
 
     /// <inheritdoc />

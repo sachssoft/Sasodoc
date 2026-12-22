@@ -1,4 +1,4 @@
-﻿namespace Sachssoft.Documents
+namespace Sachssoft.Documents
 {
     /// <summary>
     /// Specifies how conversion errors are handled when converting document values.
@@ -6,7 +6,7 @@
     public enum ConversionErrorHandling
     {
         /// <summary>
-        /// Uses the default conversion error handling behavior.
+        /// Uses the default conversion error handling behavior. Scalar readers return the supplied fallback when a value is missing or cannot be converted.
         /// </summary>
         Default,
 

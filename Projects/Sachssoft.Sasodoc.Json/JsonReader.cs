@@ -64,12 +64,7 @@ public class JsonReader : FormatReader<JsonReader>
         if (TryGetValue(identifier, converter, out T value))
             return value;
 
-        return ConversionErrorHandling switch
-        {
-            ConversionErrorHandling.Default => default!,
-            ConversionErrorHandling.Replace => fallback,
-            _ => fallback
-        };
+        return fallback;
     }
 
     private T[] ReadPrimitiveArray<T>(DataIdentifier identifier, T[]? fallback, Func<JsonValue, T> converter, ConversionErrorHandling errorHandling = ConversionErrorHandling.Cancel, T replacementValue = default!)

@@ -56,7 +56,7 @@ public class XmlReader : FormatReader<XmlReader>
         try { return converter(attribute.Value); }
         catch (Exception exception) when (exception is FormatException or OverflowException or ArgumentException)
         {
-            return ConversionErrorHandling == ConversionErrorHandling.Default ? default! : fallback;
+            return fallback;
         }
     }
 

@@ -19,6 +19,11 @@ All notable changes to this project will be documented in this file.
 
 </small>
 
+## Version 2.0.1 - 2026-12-22
+* [Bug] Fix scalar reader conversions to preserve explicitly supplied fallback values for missing or invalid properties in JSON, XML, INI, and YAML.
+* [Bug] Binary: Return the supplied fallback for undefined scalar enum values, preserving flags compatibility.
+* [Improve] Clarify fallback behavior for scalar values and collection conversion errors.
+
 ## Version 2.0.0 - 2026-05-22
 * [Feature] Add XML, INI, YAML, and Binary document format support.
 * [Feature] Add synchronous and asynchronous stream I/O with cancellation support.

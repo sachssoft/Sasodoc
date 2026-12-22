@@ -49,7 +49,7 @@ public class IniReader : FormatReader<IniReader>
     private T ReadValue<T>(DataIdentifier identifier, T fallback, TryParseCallback<T> parser)
     {
         if (TryGetRawValue(identifier, out var raw) && parser(raw, out var value)) return value;
-        return ConversionErrorHandling == ConversionErrorHandling.Default ? default! : fallback;
+        return fallback;
     }
     private T[] ReadArrayValues<T>(DataIdentifier identifier, T[]? fallback, TryParseCallback<T> parser)
     {
@@ -116,7 +116,7 @@ public class IniReader : FormatReader<IniReader>
     {
         if (!TryGetRawValue(identifier, out var value)) return fallback;
         foreach (var enumValue in Enum.GetValues<TEnum>()) if (string.Equals(ConvertFieldName(enumValue.ToString()), value, StringComparison.Ordinal)) return enumValue;
-        return ConversionErrorHandling == ConversionErrorHandling.Default ? default : fallback;
+        return fallback;
     }
 
     /// <inheritdoc />
