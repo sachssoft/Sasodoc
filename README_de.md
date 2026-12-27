@@ -1,265 +1,117 @@
-# Sachssoft Sasodoc
+# Sasodoc
 
-Sasodoc ist eine leichtgewichtige, erweiterbare und AOT-freundliche Bibliothek zur Dokumentformatierung und Serialisierung für .NET.
+[![NuGet](https://img.shields.io/nuget/v/Sachssoft.Sasodoc?label=NuGet)](https://www.nuget.org/packages/Sachssoft.Sasodoc)
+[![.NET](https://img.shields.io/badge/.NET-8%20%7C%209%20%7C%2010%20%7C%2011-512BD4)](https://dotnet.microsoft.com/)
+[![Native AOT](https://img.shields.io/badge/Native%20AOT-oriented-blue)](https://learn.microsoft.com/dotnet/core/deploying/native-aot/)
+[![Tests](https://img.shields.io/badge/Tests-11080%20passed-brightgreen)](Tests/Documents/)
+[![License](https://img.shields.io/badge/License-MIT-lightgrey)](LICENSE.md)
 
-Sie stellt eine gemeinsame API zum Lesen und Schreiben verschiedener Dokumentformate bereit, während formatspezifische Implementierungen in eigenständigen Paketen getrennt bleiben.
+**[English](README.md) | [Deutsch](README_de.md)**
 
-> [!WARNING]
-> Sasodoc 2.0 führt gegenüber früheren Versionen umfangreiche API- und Architekturänderungen ein.
-> Einige Formatpakete befinden sich noch in aktiver Entwicklung und können weiterhin Breaking Changes erhalten.
+## Übersicht
 
-## Dokumentation
+Sasodoc ist eine leichtgewichtige, modulare Bibliothek zur Dokumentformatierung und Serialisierung in C# für .NET.
 
-* **Englische Dokumentation**: Siehe [README.md](README.md)
-* **Deutsche Dokumentation**: Siehe [README_de.md](README_de.md)
-* **Anleitung zum Erstellen und Veröffentlichen von Paketen**: Siehe [PackageBuildInstructions.md](PackageBuildInstructions.md)
-* **Lizenz**: Siehe [LICENSE.md](LICENSE.md)
-* **Changelog**: Siehe [CHANGELOG.md](CHANGELOG.md)
-* **Issues & Entwicklung**: Siehe [GitHub Issues](https://github.com/sachssoft/Sasodoc/issues)
+Sie stellt eine gemeinsame Reader- und Writer-API für JSON, XML, INI, YAML und Binärdokumente bereit. Die einzelnen Formatimplementierungen werden in separaten Paketen bereitgestellt.
 
-## Voraussetzungen
+Der Schwerpunkt liegt auf expliziter Serialisierung, vorhersehbarem Verhalten, Erweiterbarkeit, Native-AOT-Kompatibilität und möglichst geringer Laufzeit-Reflection.
 
-* .NET 8.0
-* .NET 9.0
-* .NET 10.0
-* .NET 11.0 (Entwicklungsversion)
-* Trimming-kompatibel
-* Native-AOT-kompatibel
+## Entwicklungsstatus
 
-## Pakete
+| Komponente | Status |
+|---|---|
+| Paketversion | 2.0.1 |
+| Entwicklungsversion | 2.1.0 |
+| Veröffentlichte Zielframeworks | .NET 8, .NET 9, .NET 10 |
+| Zielframeworks der Entwicklungsversion | .NET 8, .NET 9, .NET 10, .NET 11 |
+| Core, JSON und XML | Stabil |
+| INI, YAML und Binary | Bedingt stabil |
 
-> [!IMPORTANT]
-> Verfügbarkeit und Stabilität sind voneinander unabhängig.
->
-> **Stabil:** Für den regulären Einsatz ausreichend ausgereift.
->
-> **Bedingt stabil:** Für geprüfte Anwendungsfälle geeignet. Einschränkungen in Sonderfällen sind weiterhin möglich.
+Stabile Pakete gelten als ausreichend ausgereift für den regulären Einsatz. Bedingt stabile Pakete eignen sich für geprüfte Anwendungsfälle, können jedoch weiterhin Einschränkungen in Sonderfällen aufweisen.
 
-| Paket | Verwendung | Verfügbarkeit | Stabilität | NuGet | Downloads |
-| --- | --- | --- | --- | --- | --- |
-| **[Sasodoc](https://www.nuget.org/packages/Sachssoft.Sasodoc)** | Zentrale Dokument-API | Verfügbar | Stabil | [![NuGet](https://img.shields.io/nuget/v/Sachssoft.Sasodoc.svg)](https://www.nuget.org/packages/Sachssoft.Sasodoc) | [![Downloads](https://img.shields.io/nuget/dt/Sachssoft.Sasodoc.svg)](https://www.nuget.org/packages/Sachssoft.Sasodoc) |
-| **[Sasodoc.Json](https://www.nuget.org/packages/Sachssoft.Sasodoc.Json)** | JSON-Dokumentformat | Verfügbar | Stabil | [![NuGet](https://img.shields.io/nuget/v/Sachssoft.Sasodoc.Json.svg)](https://www.nuget.org/packages/Sachssoft.Sasodoc.Json) | [![Downloads](https://img.shields.io/nuget/dt/Sachssoft.Sasodoc.Json.svg)](https://www.nuget.org/packages/Sachssoft.Sasodoc.Json) |
-| **[Sasodoc.Xml](https://www.nuget.org/packages/Sachssoft.Sasodoc.Xml)** | XML-Dokumentformat | Verfügbar | Stabil | [![NuGet](https://img.shields.io/nuget/v/Sachssoft.Sasodoc.Xml.svg)](https://www.nuget.org/packages/Sachssoft.Sasodoc.Xml) | [![Downloads](https://img.shields.io/nuget/dt/Sachssoft.Sasodoc.Xml.svg)](https://www.nuget.org/packages/Sachssoft.Sasodoc.Xml) |
-| **[Sasodoc.Ini](https://www.nuget.org/packages/Sachssoft.Sasodoc.Ini)** | INI-Dokumentformat | Verfügbar | Bedingt stabil | [![NuGet](https://img.shields.io/nuget/v/Sachssoft.Sasodoc.Ini.svg)](https://www.nuget.org/packages/Sachssoft.Sasodoc.Ini) | [![Downloads](https://img.shields.io/nuget/dt/Sachssoft.Sasodoc.Ini.svg)](https://www.nuget.org/packages/Sachssoft.Sasodoc.Ini) |
-| **[Sasodoc.Yaml](https://www.nuget.org/packages/Sachssoft.Sasodoc.Yaml)** | YAML-Dokumentformat | Verfügbar | Bedingt stabil | [![NuGet](https://img.shields.io/nuget/v/Sachssoft.Sasodoc.Yaml.svg)](https://www.nuget.org/packages/Sachssoft.Sasodoc.Yaml) | [![Downloads](https://img.shields.io/nuget/dt/Sachssoft.Sasodoc.Yaml.svg)](https://www.nuget.org/packages/Sachssoft.Sasodoc.Yaml) |
-| **[Sasodoc.Binary](https://www.nuget.org/packages/Sachssoft.Sasodoc.Binary)** | Binäres Dokumentformat | Verfügbar | Bedingt stabil | [![NuGet](https://img.shields.io/nuget/v/Sachssoft.Sasodoc.Binary.svg)](https://www.nuget.org/packages/Sachssoft.Sasodoc.Binary) | [![Downloads](https://img.shields.io/nuget/dt/Sachssoft.Sasodoc.Binary.svg)](https://www.nuget.org/packages/Sachssoft.Sasodoc.Binary) |
+Die Stabilitätsbewertung beschreibt den aktuellen Entwicklungsstand. Veröffentlichte NuGet-Versionen können davon abweichen.
 
-> Der Stabilitätsstatus beschreibt den aktuellen Entwicklungsstand. Die veröffentlichten NuGet-Versionen können davon abweichen.
+Siehe [Changelog](CHANGELOG.md) für veröffentlichte und geplante Änderungen.
 
-## Funktionen
+## Hauptfunktionen
 
-* Gemeinsame formatunabhängige Reader- und Writer-API
-* Unterstützung für JSON-Dokumente
-* Unterstützung für XML-Dokumente
-* Unterstützung für INI-Dokumente
-* Unterstützung für YAML-Dokumente
-* Unterstützung für Binärdokumente
-* Primitive Werte und Arrays
-* Verschachtelte Objekte
-* Objekt-Arrays
-* Benutzerdefinierte Wertkonverter
-* Konfigurierbare Namenskonventionen
-* Formatunabhängige Datenbezeichner
-* Synchrone Stream-Ein-/Ausgabe
-* Asynchrone Stream-Ein-/Ausgabe
-* Trimming-Unterstützung
-* Native-AOT-Unterstützung
-* Multi-Targeting für .NET 8, .NET 9, .NET 10 und .NET 11
-* Separate Pakete für einzelne Dokumentformate
-* Geringe Abhängigkeiten
-
-## Dokumentformate
-
-### JSON
-
-JSON-Unterstützung wird durch `Sachssoft.Sasodoc.Json` bereitgestellt.
-
-JSON gehört zu den primären und stabilen Dokumentformaten von Sasodoc.
-
-```csharp
-using Sachssoft.Documents.Formats.Json;
-```
-
-NuGet:
-
-```text
-Sachssoft.Sasodoc.Json
-```
-
-### XML
-
-XML-Unterstützung wird durch `Sachssoft.Sasodoc.Xml` bereitgestellt.
-
-Der XML-Formatter verwendet XML-Attribute für primitive Eigenschaften und untergeordnete Elemente für verschachtelte Objekte.
-
-Beispiel:
-
-```xml
-<Object name="Test" enabled="true" count="5">
-    <transform x="10" y="20" />
-</Object>
-```
-
-```csharp
-using Sachssoft.Documents.Formats.Xml;
-```
-
-NuGet:
-
-```text
-Sachssoft.Sasodoc.Xml
-```
-
-### INI
-
-INI-Unterstützung wird durch `Sachssoft.Sasodoc.Ini` bereitgestellt.
-
-Primitive Werte werden als Schlüssel-Wert-Paare dargestellt, während verschachtelte Objekte über Sektionen abgebildet werden können.
-
-Beispiel:
-
-```ini
-name=Test
-enabled=true
-count=5
-
-[player]
-name=Tobias
-
-[player.position]
-x=100
-y=200
-```
-
-```csharp
-using Sachssoft.Documents.Formats.Ini;
-```
-
-NuGet:
-
-```text
-Sachssoft.Sasodoc.Ini
-```
-
-### YAML
-
-YAML-Unterstützung wird durch `Sachssoft.Sasodoc.Yaml` bereitgestellt.
-
-Beispiel:
-
-```yaml
-name: Test
-enabled: true
-
-player:
-  name: Tobias
-  position:
-    x: 100
-    y: 200
-
-numbers:
-  - 10
-  - 20
-  - 30
-```
-
-```csharp
-using Sachssoft.Documents.Formats.Yaml;
-```
-
-NuGet:
-
-```text
-Sachssoft.Sasodoc.Yaml
-```
-
-### Binary
-
-Die Unterstützung für Binärdokumente wird durch `Sachssoft.Sasodoc.Binary` bereitgestellt.
-
-Der Binary-Formatter bietet mehrere Strategien zur Speicherung von Dokumentbezeichnern und ermöglicht die Konfiguration der binären Darstellung abhängig von Anforderungen an Kompatibilität und Dateigröße.
-
-Unterstützte Identifier-Modi:
-
-* Keine gespeicherten Identifier
-* Inline-Identifier
-* Identifier-Registry
-
-Die Länge von Identifiern kann mit fester oder variabler Längenkodierung gespeichert werden.
-
-Das Binärformat benötigt außerdem zwingend einen Magic-Wert. Dadurch können Anwendungen Binärdokumente identifizieren und validieren.
-
-Zu den vorgesehenen Magic-Werten gehören:
-
-* `SDB`
-* `BIN`
-* `DAT`
-* `SASODOCBIN`
-* `SASODOCDAT`
-
-Übliche Dateiendungen:
-
-* `.sdb` — Sasodoc Binary
-* `.bin`
-* `.dat`
-
-```csharp
-using Sachssoft.Documents.Formats.Binary;
-```
-
-NuGet:
-
-```text
-Sachssoft.Sasodoc.Binary
-```
+- Gemeinsame formatunabhängige Reader- und Writer-API
+- JSON-, XML-, INI-, YAML- und Binärdokumente
+- Primitive Werte und Arrays
+- Verschachtelte Objekte und Objekt-Arrays
+- Explizite Objektserialisierung
+- Benutzerdefinierte Wertkonverter
+- Konfigurierbare Namenskonventionen für Eigenschaften und Felder
+- Formatunabhängige semantische Datenbezeichner
+- Serialisierung von Enums und Flags
+- Konfigurierbare binäre Identifier-Modi und Längenkodierungen
+- Synchrone und asynchrone Stream-Ein-/Ausgabe
+- Unterstützung für Abbruchanforderungen
+- Native-AOT- und Trimming-orientierte Entwicklung
+- Eigenständige NuGet-Pakete für einzelne Formate
 
 ## Architektur
 
-Sasodoc trennt die formatunabhängige Dokument-API von den Implementierungen der einzelnen Dokumentformate.
+Sasodoc trennt die gemeinsame Dokument-API von den einzelnen Formatimplementierungen.
 
-Das Core-Paket stellt die gemeinsame Reader-, Writer-, Formatierungs-, Naming- und Serialisierungsinfrastruktur bereit.
-
-Formatspezifische Implementierungen werden als separate Pakete veröffentlicht.
-
-```text
-Sachssoft.Sasodoc
-│
-├── Sachssoft.Sasodoc.Json
-├── Sachssoft.Sasodoc.Xml
-├── Sachssoft.Sasodoc.Ini
-├── Sachssoft.Sasodoc.Yaml
-└── Sachssoft.Sasodoc.Binary
+```mermaid
+flowchart TD
+    A[Applications] --> B[Sasodoc Core]
+    B --> C[JSON]
+    B --> D[XML]
+    B --> E[INI]
+    B --> F[YAML]
+    B --> G[Binary]
 ```
 
-Anwendungen müssen dadurch nur die Dokumentformate referenzieren, die sie tatsächlich verwenden.
+| Modul | Verantwortungsbereich |
+|---|---|
+| Core | Reader- und Writer-APIs, Identifier, Naming, Konverter und Serialisierung |
+| JSON | JSON-Dokumentformatierung |
+| XML | Attributbasierte Eigenschaften und verschachtelte Elemente |
+| INI | Schlüssel-Wert-Paare und hierarchische Sektionen |
+| YAML | Dokumente auf Basis von Mappings und Sequenzen |
+| Binary | Konfigurierbare binäre Dokumentdarstellung |
 
-## Datenbezeichner
+Anwendungen müssen nur die tatsächlich verwendeten Dokumentformate referenzieren.
 
-Sasodoc verwendet `DataIdentifier` zur Darstellung formatunabhängiger Datenbezeichner.
+## Dokumentformate
 
-Ein Identifier besteht aus einem textuellen Wert und einer semantischen Identifier-Art.
+| Format | Typische Anwendungsbereiche |
+|---|---|
+| JSON | Konfiguration, Anwendungsdaten und Datenaustausch |
+| XML | Strukturierte Definitionen, Konfiguration und hierarchische Dokumente |
+| INI | Anwendungseinstellungen und einfache Konfiguration |
+| YAML | Menschenlesbare Konfiguration und strukturierte Daten |
+| Binary | Anwendungsspezifische Binärdaten und konfigurierbare Speicherung |
 
-Dadurch können Formate zwischen normalen Eigenschaften und speziellen Identifiern unterscheiden, ohne formatspezifische Schlüsseltypen über die gemeinsame API offenzulegen.
+### Binärdokumente
 
-```csharp
-DataIdentifier identifier = new("name");
-```
+Der Binary-Formatter unterstützt drei Identifier-Modi:
 
-Strings können außerdem implizit konvertiert werden:
+| Modus | Beschreibung |
+|---|---|
+| None | Sequenzielle Daten ohne gespeicherte Identifier |
+| Inline | Identifier werden direkt mit den Einträgen gespeichert |
+| Registry | Identifier werden über eine Registry verwaltet |
 
-```csharp
-DataIdentifier identifier = "name";
-```
+Feste und variable Längenkodierungen werden unterstützt.
 
-Spezielle Identifier-Arten können verwendet werden, wenn ein Identifier eine semantische Bedeutung besitzt und nicht wie ein normaler Eigenschaftsname behandelt werden soll.
+Zu den Magic-Werten gehören `SDB`, `BIN`, `DAT`, `SASODOCBIN` und `SASODOCDAT`.
 
-## Namenskonventionen
+## Serialisierung
 
-Sasodoc unterstützt konfigurierbare Namenskonventionen für Eigenschaften und Felder.
+Sasodoc stellt eine explizite Serialisierungsinfrastruktur unabhängig von den einzelnen Dokumentformaten bereit.
 
-Dadurch können Namen aus der Anwendung in den vom jeweiligen Dokumentformat erwarteten Namensstil konvertiert werden.
+Serialisierungshandler verwenden die gemeinsamen APIs `FormatReaderBase` und `FormatWriterBase`. Dadurch kann dieselbe Serialisierungsimplementierung für verschiedene Formate verwendet werden.
 
-Beispiele:
+Die Infrastruktur bevorzugt explizite Objekterzeugung und Konverter anstelle automatischer Laufzeit-Reflection.
+
+### Datenbezeichner und Namenskonventionen
+
+`DataIdentifier` repräsentiert einen textuellen Datenbezeichner zusammen mit seiner semantischen Art.
+
+Namenskonventionen für Eigenschaften und Felder können unabhängig voneinander konfiguriert werden.
 
 ```text
 PlayerName
@@ -268,123 +120,161 @@ player_name
 player-name
 ```
 
-Die Namenskonvertierung wird durch die gemeinsame Sasodoc-Infrastruktur durchgeführt, sodass die einzelnen Formatimplementierungen dasselbe Verhalten verwenden können.
+Semantische Identifier bleiben unabhängig von Namenskonventionen erhalten.
 
-Semantische Identifier bleiben erhalten und werden nicht wie normale Eigenschaftsnamen behandelt.
+### Enums
 
-## Serialisierung
+Die Entwicklungsversion stellt einen gemeinsamen Enum-Parser für alle Dokumentformate bereit.
 
-Sasodoc stellt eine Serialisierungsinfrastruktur unabhängig von den einzelnen Dokumentformaten bereit.
+| Option | Standardwert |
+|---|---|
+| EnumFlagsSeparator | Komma mit anschließendem Leerzeichen |
+| TrimEnumFlags | true |
+| IgnoreEnumCase | false |
 
-Serialisierungshandler können Objekte über die gemeinsamen APIs `FormatReaderBase` und `FormatWriterBase` lesen und schreiben.
+Kombinierte Flags, maskierte Namen und die Erkennung von Namenskollisionen werden unterstützt.
 
-Dadurch kann dieselbe Serialisierungsimplementierung mit unterschiedlichen Dokumentformaten verwendet werden.
+> [!IMPORTANT]
+> Version 2.1.0 verändert das Verhalten der Enum-Konvertierung. Ältere gespeicherte Enum-Werte können eine Migration erfordern.
 
-Das Serialisierungssystem bevorzugt explizites und vorhersehbares Serialisierungsverhalten, anstatt zwingend auf automatische Laufzeit-Reflection angewiesen zu sein.
+## Native AOT und Qualitätssicherung
 
-## Native AOT und Trimming
+Sasodoc aktiviert während der Entwicklung die Analyzer für Trimming und Native AOT.
 
-Native-AOT- und Trimming-Kompatibilität gehören zu den wichtigen Designzielen von Sasodoc.
+Die Bibliothek bevorzugt explizite Serialisierung, vorhersehbare Objekterzeugung und möglichst geringe Laufzeit-Reflection.
 
-Die Projekte aktivieren die .NET-Analyzer für Trimming und AOT, damit inkompatible APIs bereits während der Entwicklung erkannt werden können.
+### Regressionstests
 
-Sasodoc bevorzugt:
-
-* Explizite Serialisierung
-* Explizite Konverter
-* Vorhersehbare Objekterzeugung
-* Möglichst geringe Laufzeit-Reflection
-* AOT-kompatible Dokumentverarbeitung
-* Trimming-kompatible APIs
-
-Formatimplementierungen sollten APIs vermeiden, die zur Laufzeit generierte Serialisierungsmetadaten benötigen, sofern die entsprechenden Metadaten nicht explizit bereitgestellt werden.
-
-## Asynchrone Ein-/Ausgabe
-
-Dokumentformate können synchrone und asynchrone Stream-Operationen bereitstellen.
-
-```csharp
-writer.SaveTo(stream);
-```
-
-Asynchron:
-
-```csharp
-await writer.SaveToAsync(stream, cancellationToken);
-```
-
-Reader stellen die entsprechenden Ladeoperationen bereit:
-
-```csharp
-reader.LoadFrom(stream);
-```
-
-sowie:
-
-```csharp
-await reader.LoadFromAsync(stream, cancellationToken);
-```
-
-Asynchrone APIs verwenden echte asynchrone Stream-Operationen, anstatt synchrone Ein-/Ausgabe lediglich mit `Task.Run` zu umschließen.
-
-## Qualitätssicherung
-
-Die Entwicklungsversion wird mit einer permanenten automatisierten Testsuite geprüft.
+Die Entwicklungsversion wurde mit 1.385 Testfällen pro Framework und Ausführungsmodus geprüft.
 
 | Framework | JIT | Native AOT |
-| --- | ---: | ---: |
+|---|---:|---:|
 | .NET 8 | 1.385 / 1.385 | 1.385 / 1.385 |
 | .NET 9 | 1.385 / 1.385 | 1.385 / 1.385 |
 | .NET 10 | 1.385 / 1.385 | 1.385 / 1.385 |
 | .NET 11 | 1.385 / 1.385 | 1.385 / 1.385 |
+| **Gesamt** | **5.540 / 5.540** | **5.540 / 5.540** |
 
-Insgesamt wurden 11.080 Testausführungen erfolgreich abgeschlossen.
+Alle 11.080 Testausführungen wurden erfolgreich abgeschlossen.
 
-Die Native-AOT-Prüfung erfolgte unter Windows x64. Die Ergebnisse belegen keine vollständige Formatkonformität.
+Die Testsuite umfasst primitive Werte, Arrays, verschachtelte Objekte, Enums, Namenskonventionen, Konverter, Serialisierung, Fallback-Verhalten, fehlerhafte Eingaben, asynchrone Ein-/Ausgabe und binäre Konfigurationsoptionen.
 
-```powershell
+Die Native-AOT-Prüfung erfolgte unter Windows x64. Die Ergebnisse belegen keine vollständige Formatkonformität oder Kompatibilität mit sämtlichen externen Dokumenten.
+
+[Testsuite](Tests/Documents/) ausführen:
+
+```sh
 dotnet run --project Tests/Documents/Documents.Tests.csproj -c Release -f net11.0
 ```
 
-> [!IMPORTANT]
-> Die Entwicklungsversion 2.1.0 vereinheitlicht die Enum-Konvertierung. Ältere gespeicherte Enum-Werte können eine Migration erfordern.
+## Erste Schritte
+
+Installiere das für dein Projekt benötigte .NET SDK. Zum Erstellen aller Zielframeworks der aktuellen Entwicklungsversion wird ein kompatibles .NET 11 SDK benötigt.
+
+### Installation
+
+Installiere das für deine Anwendung benötigte Dokumentformat:
+
+```sh
+dotnet add package Sachssoft.Sasodoc.Json --version 2.0.1
+```
+
+### Grundlegende Verwendung
+
+```csharp
+using System.IO;
+using Sachssoft.Documents.Formats.Json;
+
+var formatter = new JsonDocumentFormatter();
+
+formatter.Writer.WriteString("name", "Sasodoc");
+formatter.Writer.WriteInt32("version", 2);
+
+using var stream = new MemoryStream();
+formatter.SaveTo(stream);
+
+stream.Position = 0;
+
+var loaded = new JsonDocumentFormatter();
+loaded.LoadFrom(stream);
+
+var name = loaded.Reader.ReadString("name");
+var version = loaded.Reader.ReadInt32("version");
+```
+
+### NuGet-Pakete
+
+| Paket | Beschreibung | Stabilität | NuGet | Downloads |
+|---|---|---|---|---|
+| [Sachssoft.Sasodoc](https://www.nuget.org/packages/Sachssoft.Sasodoc) | Zentrale Dokument-API | Stabil | [![NuGet](https://img.shields.io/nuget/v/Sachssoft.Sasodoc)](https://www.nuget.org/packages/Sachssoft.Sasodoc) | [![Downloads](https://img.shields.io/nuget/dt/Sachssoft.Sasodoc)](https://www.nuget.org/packages/Sachssoft.Sasodoc) |
+| [Sachssoft.Sasodoc.Json](https://www.nuget.org/packages/Sachssoft.Sasodoc.Json) | JSON-Dokumente | Stabil | [![NuGet](https://img.shields.io/nuget/v/Sachssoft.Sasodoc.Json)](https://www.nuget.org/packages/Sachssoft.Sasodoc.Json) | [![Downloads](https://img.shields.io/nuget/dt/Sachssoft.Sasodoc.Json)](https://www.nuget.org/packages/Sachssoft.Sasodoc.Json) |
+| [Sachssoft.Sasodoc.Xml](https://www.nuget.org/packages/Sachssoft.Sasodoc.Xml) | XML-Dokumente | Stabil | [![NuGet](https://img.shields.io/nuget/v/Sachssoft.Sasodoc.Xml)](https://www.nuget.org/packages/Sachssoft.Sasodoc.Xml) | [![Downloads](https://img.shields.io/nuget/dt/Sachssoft.Sasodoc.Xml)](https://www.nuget.org/packages/Sachssoft.Sasodoc.Xml) |
+| [Sachssoft.Sasodoc.Ini](https://www.nuget.org/packages/Sachssoft.Sasodoc.Ini) | INI-Dokumente | Bedingt stabil | [![NuGet](https://img.shields.io/nuget/v/Sachssoft.Sasodoc.Ini)](https://www.nuget.org/packages/Sachssoft.Sasodoc.Ini) | [![Downloads](https://img.shields.io/nuget/dt/Sachssoft.Sasodoc.Ini)](https://www.nuget.org/packages/Sachssoft.Sasodoc.Ini) |
+| [Sachssoft.Sasodoc.Yaml](https://www.nuget.org/packages/Sachssoft.Sasodoc.Yaml) | YAML-Dokumente | Bedingt stabil | [![NuGet](https://img.shields.io/nuget/v/Sachssoft.Sasodoc.Yaml)](https://www.nuget.org/packages/Sachssoft.Sasodoc.Yaml) | [![Downloads](https://img.shields.io/nuget/dt/Sachssoft.Sasodoc.Yaml)](https://www.nuget.org/packages/Sachssoft.Sasodoc.Yaml) |
+| [Sachssoft.Sasodoc.Binary](https://www.nuget.org/packages/Sachssoft.Sasodoc.Binary) | Binärdokumente | Bedingt stabil | [![NuGet](https://img.shields.io/nuget/v/Sachssoft.Sasodoc.Binary)](https://www.nuget.org/packages/Sachssoft.Sasodoc.Binary) | [![Downloads](https://img.shields.io/nuget/dt/Sachssoft.Sasodoc.Binary)](https://www.nuget.org/packages/Sachssoft.Sasodoc.Binary) |
+
+[Alle veröffentlichten Sachssoft-Pakete](https://www.nuget.org/profiles/tcs-1986).
 
 ## Beispiele
 
-Beispielprojekte befinden sich im Verzeichnis [`Examples`](Examples).
+| Beispiel | Beschreibung |
+|---|---|
+| [01.Json.Basic](Examples/01.Json.Basic/) | JSON-Grundlagen |
+| [02.Xml.Basic](Examples/02.Xml.Basic/) | XML-Grundlagen |
+| [03.Ini.Basic](Examples/03.Ini.Basic/) | INI-Grundlagen |
+| [04.Yaml.Basic](Examples/04.Yaml.Basic/) | YAML-Grundlagen |
+| [05.Binary.Basic](Examples/05.Binary.Basic/) | Binary-Grundlagen |
+| [06.Binary.Identifier.None](Examples/06.Binary.Identifier.None/) | Binary ohne Identifier |
+| [07.Binary.Identifier.Inline](Examples/07.Binary.Identifier.Inline/) | Inline-Identifier |
+| [08.Binary.Identifier.Registry](Examples/08.Binary.Identifier.Registry/) | Identifier-Registry |
+| [09.Binary.Magics](Examples/09.Binary.Magics/) | Binary-Magic-Werte |
+| [10.Binary.LengthEncodings](Examples/10.Binary.LengthEncodings/) | Längenkodierungen |
+| [11.Binary.Async](Examples/11.Binary.Async/) | Asynchrone Ein-/Ausgabe |
+| [12.Binary.Arrays](Examples/12.Binary.Arrays/) | Binary-Arrays |
+| [13.Json.NamingConventions](Examples/13.Json.NamingConventions/) | Namenskonventionen |
 
-Die Beispiele zeigen die einzelnen Dokumentformate sowie wichtige Konfigurationsmöglichkeiten.
+## Repository-Struktur
 
-Aktuell enthalten sind:
+```text
+Sasodoc/
+  Examples/     Beispielanwendungen
+  Projects/     Core- und Dokumentformatbibliotheken
+  Tests/        Automatisierte Regressionstests
+```
 
-* JSON-Grundlagen
-* XML-Grundlagen
-* INI-Grundlagen
-* YAML-Grundlagen
-* Binary-Grundlagen
-* Binary ohne Identifier
-* Binary mit Inline-Identifiern
-* Binary mit Identifier-Registry
-* Binary-Magic-Werte
-* Binary-Längenkodierungen
-* Asynchrone Binary-Ein-/Ausgabe
-* Binary-Arrays
-* JSON-Namenskonventionen
+## Dokumentation
 
-Jedes Beispiel wird als separates Projekt bereitgestellt und kann dadurch unabhängig erstellt und ausgeführt werden.
+- [Changelog](CHANGELOG.md)
+- [Anleitung zur Paketerstellung](PackageBuildInstructions.md)
+- [Beispiele](Examples/)
+- [Regressionstests](Tests/Documents/)
+- [GitHub Issues](https://github.com/sachssoft/Sasodoc/issues)
 
-## Issues und Entwicklung
+## Roadmap
 
-Bekannte Fehler, geplante Funktionen und die laufende Entwicklung werden über GitHub Issues verwaltet:
+Die weitere Entwicklung konzentriert sich auf:
 
-[GitHub Issues](https://github.com/sachssoft/Sasodoc/issues)
+- AutoSerializer-Infrastruktur
+- Dokumentvalidierung
+- Weitere Verbesserungen der Formatkompatibilität
+- Erweiterung der Regressionstests
+- Verbesserungen für Native AOT und Trimming
+- Performance-Optimierung
 
-Bei bedingt stabilen Paketen empfiehlt es sich, die zugehörigen Issues vor dem produktiven Einsatz zu prüfen.
+Die Roadmap kann sich im Laufe der Entwicklung ändern.
 
-Fehlerberichte und Feature-Anfragen können ebenfalls über den Issue-Tracker eingereicht werden.
+Siehe [Meilensteine](https://github.com/sachssoft/Sasodoc/milestones) und [Issues](https://github.com/sachssoft/Sasodoc/issues) für die aktuelle Planung.
+
+## Mitwirken
+
+Beiträge, reproduzierbare Fehlerberichte und technisches Feedback sind willkommen.
+
+Fehlerberichte zu Dokumenten sollten das Dokumentformat, die Paketversion, das Zielframework und ein minimales reproduzierbares Beispiel enthalten.
 
 ## Lizenz
 
 Sasodoc steht unter der MIT-Lizenz.
 
-Weitere Informationen befinden sich in [LICENSE.md](LICENSE.md).
+Siehe [LICENSE.md](LICENSE.md) für weitere Informationen.
+
+Sasodoc wird von Tobias Sachs (Sachssoft) entwickelt.
