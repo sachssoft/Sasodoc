@@ -168,7 +168,7 @@ public class JsonWriter : FormatWriter<JsonWriter>
     public override void WriteGuidArray(DataIdentifier identifier, Guid[]? values) => WritePrimitiveArray(identifier, values, value => JsonValue.Create(value));
 
     /// <inheritdoc />
-    public override void WriteEnum<TEnum>(DataIdentifier identifier, TEnum value) => _node[GetPropertyName(identifier)] = ConvertFieldName(value.ToString());
+    public override void WriteEnum<TEnum>(DataIdentifier identifier, TEnum value) => _node[GetPropertyName(identifier)] = ConvertEnumValue(value);
 
     /// <inheritdoc />
     public override void WriteEnumArray<TEnum>(DataIdentifier identifier, TEnum[]? values)
@@ -179,7 +179,7 @@ public class JsonWriter : FormatWriter<JsonWriter>
 
         foreach (var value in values)
         {
-            var name = ConvertFieldName(value.ToString());
+            var name = ConvertEnumValue(value);
             JsonNode? node = JsonValue.Create(name);
             array.Add(node);
         }

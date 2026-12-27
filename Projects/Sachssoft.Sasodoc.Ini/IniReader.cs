@@ -114,8 +114,11 @@ public class IniReader : FormatReader<IniReader>
     /// <inheritdoc />
     public override TEnum ReadEnum<TEnum>(DataIdentifier identifier, TEnum fallback = default)
     {
-        if (!TryGetRawValue(identifier, out var value)) return fallback;
-        foreach (var enumValue in Enum.GetValues<TEnum>()) if (string.Equals(ConvertFieldName(enumValue.ToString()), value, StringComparison.Ordinal)) return enumValue;
+        if (TryGetRawValue(identifier, out var value) && TryConvertEnumValue(value, out TEnum result))
+        {
+            return result;
+        }
+
         return fallback;
     }
 
@@ -177,24 +180,7 @@ public class IniReader : FormatReader<IniReader>
     /// <inheritdoc />
     public override TEnum[] ReadEnumArray<TEnum>(DataIdentifier identifier, TEnum[]? fallback = default)
     {
-        fallback ??= Array.Empty<TEnum>();
-        if (!TryGetRawValue(identifier, out var raw)) return fallback;
-        string[] parts;
-        try { parts = IniCodec.DecodeArray(raw, IniOptions.ArraySeparator); } catch (FormatException) { return fallback; }
-        var result = new List<TEnum>(parts.Length);
-        foreach (var part in parts)
-        {
-            bool found = false;
-            foreach (var enumValue in Enum.GetValues<TEnum>())
-            {
-                if (!string.Equals(ConvertFieldName(enumValue.ToString()), part, StringComparison.Ordinal)) continue;
-                result.Add(enumValue); found = true; break;
-            }
-            if (found) continue;
-            if (ConversionErrorHandling == ConversionErrorHandling.Cancel) return fallback;
-            if (ConversionErrorHandling is ConversionErrorHandling.Default or ConversionErrorHandling.Replace) result.Add(default);
-        }
-        return result.ToArray();
+        return ReadArrayValues<TEnum>(identifier, fallback, TryConvertEnumValue<TEnum>);
     }
 
     /// <inheritdoc />

@@ -1,3 +1,4 @@
+using YamlDotNet.Core;
 using System.Globalization;
 using YamlDotNet.RepresentationModel;
 
@@ -45,7 +46,12 @@ public class YamlWriter : FormatWriter<YamlWriter>
     /// <inheritdoc />
     public override void WriteChar(DataIdentifier identifier, char value) => Set(identifier, Scalar(value.ToString()));
     /// <inheritdoc />
-    public override void WriteString(DataIdentifier identifier, string? value) => Set(identifier, Scalar(value));
+    public override void WriteString(DataIdentifier identifier, string? value)
+    {
+        Set(identifier, value == null
+            ? new YamlScalarNode("null") { Style = ScalarStyle.Plain }
+            : new YamlScalarNode(value) { Style = ScalarStyle.DoubleQuoted });
+    }
     /// <inheritdoc />
     public override void WriteTimeSpan(DataIdentifier identifier, TimeSpan value) => WriteInt64(identifier, value.Ticks);
     /// <inheritdoc />
@@ -53,7 +59,7 @@ public class YamlWriter : FormatWriter<YamlWriter>
     /// <inheritdoc />
     public override void WriteGuid(DataIdentifier identifier, Guid value) => Set(identifier, Scalar(value.ToString("D")));
     /// <inheritdoc />
-    public override void WriteEnum<TEnum>(DataIdentifier identifier, TEnum value) => Set(identifier, Scalar(ConvertFieldName(value.ToString())));
+    public override void WriteEnum<TEnum>(DataIdentifier identifier, TEnum value) => Set(identifier, Scalar(ConvertEnumValue(value)));
     /// <inheritdoc />
     public override void WriteBooleanArray(DataIdentifier identifier, bool[]? values) => WriteArrayCore(identifier, values, v => Scalar(v ? "true" : "false"));
     /// <inheritdoc />
@@ -89,7 +95,7 @@ public class YamlWriter : FormatWriter<YamlWriter>
     /// <inheritdoc />
     public override void WriteGuidArray(DataIdentifier identifier, Guid[]? values) => WriteArrayCore(identifier, values, v => Scalar(v.ToString("D")));
     /// <inheritdoc />
-    public override void WriteEnumArray<TEnum>(DataIdentifier identifier, TEnum[]? values) => WriteArrayCore(identifier, values, v => Scalar(ConvertFieldName(v.ToString())));
+    public override void WriteEnumArray<TEnum>(DataIdentifier identifier, TEnum[]? values) => WriteArrayCore(identifier, values, v => Scalar(ConvertEnumValue(v)));
     /// <inheritdoc />
     public override void WriteObject(DataIdentifier identifier, IObjectWriter<YamlWriter>? value, Action<YamlWriter>? writerBefore = null) { if (value == null) return; var writer = CreateWriter(); writerBefore?.Invoke(writer); value.Write(writer); Set(identifier, writer._node); }
     /// <inheritdoc />

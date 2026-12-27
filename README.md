@@ -11,7 +11,7 @@ It provides a common API for reading and writing different document formats whil
 ## Documentation
 
 * **English Documentation**: See [README.md](README.md)
-* **German Documentation**: See [README_DE.md](README_DE.md)
+* **German Documentation**: See [README_de.md](README_de.md)
 * **Package Build & Publish Guide**: See [PackageBuildInstructions.md](PackageBuildInstructions.md)
 * **License**: See [LICENSE.md](LICENSE.md)
 * **Changelog**: See [CHANGELOG.md](CHANGELOG.md)
@@ -22,34 +22,29 @@ It provides a common API for reading and writing different document formats whil
 * .NET 8.0
 * .NET 9.0
 * .NET 10.0
+* .NET 11.0 (development version)
 * Trimming-compatible
 * Native AOT-compatible
 
 ## Packages
 
 > [!IMPORTANT]
-> **Availability** and **stability** are separate.
+> Availability and stability are independent.
 >
-> **Available** means that the package is published and can be used.
+> **Stable:** Sufficiently mature for regular use.
 >
-> **Stable** means that the implementation is considered sufficiently mature for regular use.
->
-> **Unstable** packages are available for use but may still contain incomplete functionality, known issues, or undergo significant changes.
->
-> See the [GitHub Issues](https://github.com/sachssoft/Sasodoc/issues) for known issues, planned improvements, and ongoing development.
+> **Conditionally stable:** Suitable for verified use cases. Limitations may remain in edge cases.
 
-| Package            | Usage                  | Availability | Stability | NuGet                                                                                                                            |
-| ------------------ | ---------------------- | ------------ | --------- | -------------------------------------------------------------------------------------------------------------------------------- |
-| **Sasodoc**        | Core document API      | Available    | Stable    | [![NuGet](https://img.shields.io/nuget/v/Sachssoft.Sasodoc.svg)](https://www.nuget.org/packages/Sachssoft.Sasodoc)               |
-| **Sasodoc.Json**   | JSON document format   | Available    | Stable    | [![NuGet](https://img.shields.io/nuget/v/Sachssoft.Sasodoc.Json.svg)](https://www.nuget.org/packages/Sachssoft.Sasodoc.Json)     |
-| **Sasodoc.Xml**    | XML document format    | Available    | Unstable  | [![NuGet](https://img.shields.io/nuget/v/Sachssoft.Sasodoc.Xml.svg)](https://www.nuget.org/packages/Sachssoft.Sasodoc.Xml)       |
-| **Sasodoc.Ini**    | INI document format    | Available    | Unstable  | [![NuGet](https://img.shields.io/nuget/v/Sachssoft.Sasodoc.Ini.svg)](https://www.nuget.org/packages/Sachssoft.Sasodoc.Ini)       |
-| **Sasodoc.Yaml**   | YAML document format   | Available    | Unstable  | [![NuGet](https://img.shields.io/nuget/v/Sachssoft.Sasodoc.Yaml.svg)](https://www.nuget.org/packages/Sachssoft.Sasodoc.Yaml)     |
-| **Sasodoc.Binary** | Binary document format | Available    | Unstable  | [![NuGet](https://img.shields.io/nuget/v/Sachssoft.Sasodoc.Binary.svg)](https://www.nuget.org/packages/Sachssoft.Sasodoc.Binary) |
+| Package | Usage | Availability | Stability | NuGet | Downloads |
+| --- | --- | --- | --- | --- | --- |
+| **[Sasodoc](https://www.nuget.org/packages/Sachssoft.Sasodoc)** | Core document API | Available | Stable | [![NuGet](https://img.shields.io/nuget/v/Sachssoft.Sasodoc.svg)](https://www.nuget.org/packages/Sachssoft.Sasodoc) | [![Downloads](https://img.shields.io/nuget/dt/Sachssoft.Sasodoc.svg)](https://www.nuget.org/packages/Sachssoft.Sasodoc) |
+| **[Sasodoc.Json](https://www.nuget.org/packages/Sachssoft.Sasodoc.Json)** | JSON document format | Available | Stable | [![NuGet](https://img.shields.io/nuget/v/Sachssoft.Sasodoc.Json.svg)](https://www.nuget.org/packages/Sachssoft.Sasodoc.Json) | [![Downloads](https://img.shields.io/nuget/dt/Sachssoft.Sasodoc.Json.svg)](https://www.nuget.org/packages/Sachssoft.Sasodoc.Json) |
+| **[Sasodoc.Xml](https://www.nuget.org/packages/Sachssoft.Sasodoc.Xml)** | XML document format | Available | Stable | [![NuGet](https://img.shields.io/nuget/v/Sachssoft.Sasodoc.Xml.svg)](https://www.nuget.org/packages/Sachssoft.Sasodoc.Xml) | [![Downloads](https://img.shields.io/nuget/dt/Sachssoft.Sasodoc.Xml.svg)](https://www.nuget.org/packages/Sachssoft.Sasodoc.Xml) |
+| **[Sasodoc.Ini](https://www.nuget.org/packages/Sachssoft.Sasodoc.Ini)** | INI document format | Available | Conditionally stable | [![NuGet](https://img.shields.io/nuget/v/Sachssoft.Sasodoc.Ini.svg)](https://www.nuget.org/packages/Sachssoft.Sasodoc.Ini) | [![Downloads](https://img.shields.io/nuget/dt/Sachssoft.Sasodoc.Ini.svg)](https://www.nuget.org/packages/Sachssoft.Sasodoc.Ini) |
+| **[Sasodoc.Yaml](https://www.nuget.org/packages/Sachssoft.Sasodoc.Yaml)** | YAML document format | Available | Conditionally stable | [![NuGet](https://img.shields.io/nuget/v/Sachssoft.Sasodoc.Yaml.svg)](https://www.nuget.org/packages/Sachssoft.Sasodoc.Yaml) | [![Downloads](https://img.shields.io/nuget/dt/Sachssoft.Sasodoc.Yaml.svg)](https://www.nuget.org/packages/Sachssoft.Sasodoc.Yaml) |
+| **[Sasodoc.Binary](https://www.nuget.org/packages/Sachssoft.Sasodoc.Binary)** | Binary document format | Available | Conditionally stable | [![NuGet](https://img.shields.io/nuget/v/Sachssoft.Sasodoc.Binary.svg)](https://www.nuget.org/packages/Sachssoft.Sasodoc.Binary) | [![Downloads](https://img.shields.io/nuget/dt/Sachssoft.Sasodoc.Binary.svg)](https://www.nuget.org/packages/Sachssoft.Sasodoc.Binary) |
 
-> [!NOTE]
-> The stability status describes the current maturity of each package and may change independently of package availability.
-> Check the [GitHub Issues](https://github.com/sachssoft/Sasodoc/issues) before production use, especially for packages marked **Unstable**.
+> The stability status describes the current development state. Published NuGet versions may differ.
 
 ## Features
 
@@ -69,7 +64,7 @@ It provides a common API for reading and writing different document formats whil
 * Asynchronous stream I/O
 * Trimming support
 * Native AOT support
-* Multi-targeting for .NET 8, .NET 9 and .NET 10
+* Multi-targeting for .NET 8, .NET 9, .NET 10 and .NET 11
 * Separate packages for individual document formats
 * Low dependency overhead
 
@@ -332,6 +327,28 @@ await reader.LoadFromAsync(stream, cancellationToken);
 
 Asynchronous APIs use actual asynchronous stream operations rather than wrapping synchronous I/O in `Task.Run`.
 
+## Quality Assurance
+
+The development version is verified by a permanent automated test suite.
+
+| Framework | JIT | Native AOT |
+| --- | ---: | ---: |
+| .NET 8 | 1,385 / 1,385 | 1,385 / 1,385 |
+| .NET 9 | 1,385 / 1,385 | 1,385 / 1,385 |
+| .NET 10 | 1,385 / 1,385 | 1,385 / 1,385 |
+| .NET 11 | 1,385 / 1,385 | 1,385 / 1,385 |
+
+A total of 11,080 test executions completed successfully.
+
+Native AOT testing was performed on Windows x64. These results do not establish complete format conformance.
+
+```powershell
+dotnet run --project Tests/Documents/Documents.Tests.csproj -c Release -f net11.0
+```
+
+> [!IMPORTANT]
+> Development version 2.1.0 unifies enumeration conversion. Previously stored enumeration values may require migration.
+
 ## Examples
 
 Example projects are available in the [`Examples`](Examples) directory.
@@ -362,7 +379,7 @@ Known bugs, planned features and ongoing development are tracked through GitHub 
 
 [GitHub Issues](https://github.com/sachssoft/Sasodoc/issues)
 
-When using a package marked **Unstable**, checking the related issues is recommended because its API or document representation may still change.
+For conditionally stable packages, reviewing related issues before production use is recommended.
 
 Bug reports and feature requests can also be submitted through the issue tracker.
 

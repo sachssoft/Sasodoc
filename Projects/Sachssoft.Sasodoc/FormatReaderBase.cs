@@ -314,6 +314,10 @@ namespace Sachssoft.Documents
         /// <param name="key">The key identifying the value.</param>
         /// <param name="fallback">The value returned when the value cannot be read.</param>
         /// <returns>The read value or <paramref name="fallback"/>.</returns>
+        /// <remarks>
+        /// Enumeration values use the configured field naming convention and enumeration parsing options.
+        /// Enumeration representations produced by earlier versions may require migration.
+        /// </remarks>
         public TEnum ReadEnum<TEnum>(string key, TEnum fallback = default) where TEnum : struct, Enum => ReadEnum(new DataIdentifier(key), fallback);
 
         /// <summary>
@@ -323,6 +327,10 @@ namespace Sachssoft.Documents
         /// <param name="identifier">The identifier of the value.</param>
         /// <param name="fallback">The value returned when the value cannot be read.</param>
         /// <returns>The read value or <paramref name="fallback"/>.</returns>
+        /// <remarks>
+        /// Enumeration values use the configured field naming convention and enumeration parsing options.
+        /// Enumeration representations produced by earlier versions may require migration.
+        /// </remarks>
         public abstract TEnum ReadEnum<TEnum>(DataIdentifier identifier, TEnum fallback = default) where TEnum : struct, Enum;
 
         /// <summary>
@@ -636,6 +644,10 @@ namespace Sachssoft.Documents
         /// <param name="key">The key identifying the array.</param>
         /// <param name="fallback">The value returned when the array cannot be read.</param>
         /// <returns>The read array or <paramref name="fallback"/>.</returns>
+        /// <remarks>
+        /// Enumeration values use the configured field naming convention and enumeration parsing options.
+        /// Enumeration representations produced by earlier versions may require migration.
+        /// </remarks>
         public TEnum[] ReadEnumArray<TEnum>(string key, TEnum[]? fallback = default) where TEnum : struct, Enum => ReadEnumArray(new DataIdentifier(key), fallback);
 
         /// <summary>
@@ -645,6 +657,10 @@ namespace Sachssoft.Documents
         /// <param name="identifier">The identifier of the array.</param>
         /// <param name="fallback">The value returned when the array cannot be read.</param>
         /// <returns>The read array or <paramref name="fallback"/>.</returns>
+        /// <remarks>
+        /// Enumeration values use the configured field naming convention and enumeration parsing options.
+        /// Enumeration representations produced by earlier versions may require migration.
+        /// </remarks>
         public abstract TEnum[] ReadEnumArray<TEnum>(DataIdentifier identifier, TEnum[]? fallback = default) where TEnum : struct, Enum;
 
         /// <summary>

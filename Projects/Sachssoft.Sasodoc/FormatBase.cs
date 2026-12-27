@@ -98,5 +98,29 @@ namespace Sachssoft.Documents
 
             return converted;
         }
+
+        /// <summary>
+        /// Converts an enumeration value using the configured field naming convention.
+        /// </summary>
+        /// <typeparam name="TEnum">The enumeration type.</typeparam>
+        /// <param name="value">The enumeration value.</param>
+        /// <returns>The converted enumeration representation.</returns>
+        protected string ConvertEnumValue<TEnum>(TEnum value) where TEnum : struct, Enum
+        {
+            return EnumParser.ConvertEnumValue(value, ConvertFieldName, Options);
+        }
+
+        /// <summary>
+        /// Resolves an enumeration value using the configured field naming convention.
+        /// </summary>
+        /// <typeparam name="TEnum">The enumeration type.</typeparam>
+        /// <param name="value">The serialized enumeration representation.</param>
+        /// <param name="result">The resolved enumeration value.</param>
+        /// <returns>Whether the enumeration value was resolved successfully.</returns>
+        protected bool TryConvertEnumValue<TEnum>(string value, out TEnum result) where TEnum : struct, Enum
+        {
+            return EnumParser.TryConvertEnumValue(value, ConvertFieldName, Options, out result);
+        }
+
     }
 }

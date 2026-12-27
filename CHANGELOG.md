@@ -2,7 +2,7 @@
 
 All notable changes to this project will be documented in this file.
 
-> This is an early alpha release. Not all planned features are implemented yet. APIs and features may change in future releases.
+> Package maturity varies by document format. See the README for the current stability status.
 
 <small>
 
@@ -15,9 +15,26 @@ All notable changes to this project will be documented in this file.
 | Improve | Improvement        | Improves or refactors existing functionality and architecture. May include breaking changes in Alpha and Beta versions |
 | Bug     | Bug fix            | Fixes errors or unexpected behavior                                                                                    |
 
-> **Notice:** Breaking changes may occur only in Alpha and Beta versions.
+> **Notice:** Changes requiring migration are explicitly documented.
 
 </small>
+
+## Version 2.1.0 - Unreleased
+* [Feature] Add .NET 11 support to all packages and examples.
+* [Change] Unify enumeration representations across all document formats. Previously stored enumeration values may require migration.
+* [Improve] Add configurable enumeration flag separators, whitespace handling, and case sensitivity.
+* [Improve] Support escaped enumeration names and detect naming collisions.
+* [Improve] Centralize enumeration conversion in a shared internal parser.
+* [Improve] Update YamlDotNet from 18.1.0 to 18.1.2 to address a security vulnerability.
+* [Improve] Add automated regression tests for all document formats.
+* [Improve] Verify 1,385 test cases per framework in JIT and Native AOT configurations on Windows x64.
+* [Improve] Document enumeration migration requirements in the reader and writer APIs.
+* [Bug] Fix serialization and deserialization of combined enumeration flags.
+* [Bug] INI: Fix nested writer isolation and object serialization.
+* [Bug] Binary: Fix replacement of existing identified entries.
+* [Bug] Binary: Reset the sequential reader position when loading a document.
+* [Bug] Binary: Fix inconsistent enumeration naming conversion.
+* [Bug] YAML: Preserve null scalar strings separately from empty strings.
 
 ## Version 2.0.1 - 2026-12-22
 * [Bug] Fix scalar reader conversions to preserve explicitly supplied fallback values for missing or invalid properties in JSON, XML, INI, and YAML.

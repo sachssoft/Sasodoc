@@ -1,4 +1,4 @@
-﻿using Sachssoft.Documents.Naming;
+using Sachssoft.Documents.Naming;
 
 namespace Sachssoft.Documents
 {
@@ -36,5 +36,20 @@ namespace Sachssoft.Documents
         /// Gets or sets the field names that are preserved without applying a naming convention.
         /// </summary>
         public string[]? PreservedFieldNames { get; set; }
+
+        /// <summary>
+        /// Gets or sets the separator used between combined enumeration flags.
+        /// </summary>
+        public string EnumFlagsSeparator { get; set; } = ", ";
+
+        /// <summary>
+        /// Gets or sets whether surrounding whitespace is ignored when parsing enumeration flags.
+        /// </summary>
+        public bool TrimEnumFlags { get; set; } = true;
+
+        /// <summary>
+        /// Gets or sets whether enumeration names are compared without regard to case.
+        /// </summary>
+        public bool IgnoreEnumCase { get; set; }
     }
 }

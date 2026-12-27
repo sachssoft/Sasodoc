@@ -11,7 +11,7 @@ Sie stellt eine gemeinsame API zum Lesen und Schreiben verschiedener Dokumentfor
 ## Dokumentation
 
 * **Englische Dokumentation**: Siehe [README.md](README.md)
-* **Deutsche Dokumentation**: Siehe [README_DE.md](README_DE.md)
+* **Deutsche Dokumentation**: Siehe [README_de.md](README_de.md)
 * **Anleitung zum Erstellen und Veröffentlichen von Paketen**: Siehe [PackageBuildInstructions.md](PackageBuildInstructions.md)
 * **Lizenz**: Siehe [LICENSE.md](LICENSE.md)
 * **Changelog**: Siehe [CHANGELOG.md](CHANGELOG.md)
@@ -22,34 +22,29 @@ Sie stellt eine gemeinsame API zum Lesen und Schreiben verschiedener Dokumentfor
 * .NET 8.0
 * .NET 9.0
 * .NET 10.0
+* .NET 11.0 (Entwicklungsversion)
 * Trimming-kompatibel
 * Native-AOT-kompatibel
 
 ## Pakete
 
 > [!IMPORTANT]
-> **Verfügbarkeit** und **Stabilität** sind voneinander unabhängig.
+> Verfügbarkeit und Stabilität sind voneinander unabhängig.
 >
-> **Verfügbar** bedeutet, dass das Paket veröffentlicht wurde und verwendet werden kann.
+> **Stabil:** Für den regulären Einsatz ausreichend ausgereift.
 >
-> **Stabil** bedeutet, dass die Implementierung als ausreichend ausgereift für den regulären Einsatz betrachtet wird.
->
-> **Instabile** Pakete sind verfügbar und können verwendet werden, können jedoch noch unvollständige Funktionen oder bekannte Probleme enthalten sowie größeren Änderungen unterliegen.
->
-> Bekannte Probleme, geplante Verbesserungen und die laufende Entwicklung sind unter [GitHub Issues](https://github.com/sachssoft/Sasodoc/issues) zu finden.
+> **Bedingt stabil:** Für geprüfte Anwendungsfälle geeignet. Einschränkungen in Sonderfällen sind weiterhin möglich.
 
-| Paket              | Verwendung             | Verfügbarkeit | Stabilität | NuGet                                                                                                                            |
-| ------------------ | ---------------------- | ------------- | ---------- | -------------------------------------------------------------------------------------------------------------------------------- |
-| **Sasodoc**        | Zentrale Dokument-API  | Verfügbar     | Stabil     | [![NuGet](https://img.shields.io/nuget/v/Sachssoft.Sasodoc.svg)](https://www.nuget.org/packages/Sachssoft.Sasodoc)               |
-| **Sasodoc.Json**   | JSON-Dokumentformat    | Verfügbar     | Stabil     | [![NuGet](https://img.shields.io/nuget/v/Sachssoft.Sasodoc.Json.svg)](https://www.nuget.org/packages/Sachssoft.Sasodoc.Json)     |
-| **Sasodoc.Xml**    | XML-Dokumentformat     | Verfügbar     | Instabil   | [![NuGet](https://img.shields.io/nuget/v/Sachssoft.Sasodoc.Xml.svg)](https://www.nuget.org/packages/Sachssoft.Sasodoc.Xml)       |
-| **Sasodoc.Ini**    | INI-Dokumentformat     | Verfügbar     | Instabil   | [![NuGet](https://img.shields.io/nuget/v/Sachssoft.Sasodoc.Ini.svg)](https://www.nuget.org/packages/Sachssoft.Sasodoc.Ini)       |
-| **Sasodoc.Yaml**   | YAML-Dokumentformat    | Verfügbar     | Instabil   | [![NuGet](https://img.shields.io/nuget/v/Sachssoft.Sasodoc.Yaml.svg)](https://www.nuget.org/packages/Sachssoft.Sasodoc.Yaml)     |
-| **Sasodoc.Binary** | Binäres Dokumentformat | Verfügbar     | Instabil   | [![NuGet](https://img.shields.io/nuget/v/Sachssoft.Sasodoc.Binary.svg)](https://www.nuget.org/packages/Sachssoft.Sasodoc.Binary) |
+| Paket | Verwendung | Verfügbarkeit | Stabilität | NuGet | Downloads |
+| --- | --- | --- | --- | --- | --- |
+| **[Sasodoc](https://www.nuget.org/packages/Sachssoft.Sasodoc)** | Zentrale Dokument-API | Verfügbar | Stabil | [![NuGet](https://img.shields.io/nuget/v/Sachssoft.Sasodoc.svg)](https://www.nuget.org/packages/Sachssoft.Sasodoc) | [![Downloads](https://img.shields.io/nuget/dt/Sachssoft.Sasodoc.svg)](https://www.nuget.org/packages/Sachssoft.Sasodoc) |
+| **[Sasodoc.Json](https://www.nuget.org/packages/Sachssoft.Sasodoc.Json)** | JSON-Dokumentformat | Verfügbar | Stabil | [![NuGet](https://img.shields.io/nuget/v/Sachssoft.Sasodoc.Json.svg)](https://www.nuget.org/packages/Sachssoft.Sasodoc.Json) | [![Downloads](https://img.shields.io/nuget/dt/Sachssoft.Sasodoc.Json.svg)](https://www.nuget.org/packages/Sachssoft.Sasodoc.Json) |
+| **[Sasodoc.Xml](https://www.nuget.org/packages/Sachssoft.Sasodoc.Xml)** | XML-Dokumentformat | Verfügbar | Stabil | [![NuGet](https://img.shields.io/nuget/v/Sachssoft.Sasodoc.Xml.svg)](https://www.nuget.org/packages/Sachssoft.Sasodoc.Xml) | [![Downloads](https://img.shields.io/nuget/dt/Sachssoft.Sasodoc.Xml.svg)](https://www.nuget.org/packages/Sachssoft.Sasodoc.Xml) |
+| **[Sasodoc.Ini](https://www.nuget.org/packages/Sachssoft.Sasodoc.Ini)** | INI-Dokumentformat | Verfügbar | Bedingt stabil | [![NuGet](https://img.shields.io/nuget/v/Sachssoft.Sasodoc.Ini.svg)](https://www.nuget.org/packages/Sachssoft.Sasodoc.Ini) | [![Downloads](https://img.shields.io/nuget/dt/Sachssoft.Sasodoc.Ini.svg)](https://www.nuget.org/packages/Sachssoft.Sasodoc.Ini) |
+| **[Sasodoc.Yaml](https://www.nuget.org/packages/Sachssoft.Sasodoc.Yaml)** | YAML-Dokumentformat | Verfügbar | Bedingt stabil | [![NuGet](https://img.shields.io/nuget/v/Sachssoft.Sasodoc.Yaml.svg)](https://www.nuget.org/packages/Sachssoft.Sasodoc.Yaml) | [![Downloads](https://img.shields.io/nuget/dt/Sachssoft.Sasodoc.Yaml.svg)](https://www.nuget.org/packages/Sachssoft.Sasodoc.Yaml) |
+| **[Sasodoc.Binary](https://www.nuget.org/packages/Sachssoft.Sasodoc.Binary)** | Binäres Dokumentformat | Verfügbar | Bedingt stabil | [![NuGet](https://img.shields.io/nuget/v/Sachssoft.Sasodoc.Binary.svg)](https://www.nuget.org/packages/Sachssoft.Sasodoc.Binary) | [![Downloads](https://img.shields.io/nuget/dt/Sachssoft.Sasodoc.Binary.svg)](https://www.nuget.org/packages/Sachssoft.Sasodoc.Binary) |
 
-> [!NOTE]
-> Der Stabilitätsstatus beschreibt den aktuellen Reifegrad eines Pakets und kann sich unabhängig von seiner Verfügbarkeit ändern.
-> Vor einem produktiven Einsatz sollten die aktuellen [GitHub Issues](https://github.com/sachssoft/Sasodoc/issues) geprüft werden, insbesondere bei Paketen, die als **Instabil** gekennzeichnet sind.
+> Der Stabilitätsstatus beschreibt den aktuellen Entwicklungsstand. Die veröffentlichten NuGet-Versionen können davon abweichen.
 
 ## Funktionen
 
@@ -69,7 +64,7 @@ Sie stellt eine gemeinsame API zum Lesen und Schreiben verschiedener Dokumentfor
 * Asynchrone Stream-Ein-/Ausgabe
 * Trimming-Unterstützung
 * Native-AOT-Unterstützung
-* Multi-Targeting für .NET 8, .NET 9 und .NET 10
+* Multi-Targeting für .NET 8, .NET 9, .NET 10 und .NET 11
 * Separate Pakete für einzelne Dokumentformate
 * Geringe Abhängigkeiten
 
@@ -332,6 +327,28 @@ await reader.LoadFromAsync(stream, cancellationToken);
 
 Asynchrone APIs verwenden echte asynchrone Stream-Operationen, anstatt synchrone Ein-/Ausgabe lediglich mit `Task.Run` zu umschließen.
 
+## Qualitätssicherung
+
+Die Entwicklungsversion wird mit einer permanenten automatisierten Testsuite geprüft.
+
+| Framework | JIT | Native AOT |
+| --- | ---: | ---: |
+| .NET 8 | 1.385 / 1.385 | 1.385 / 1.385 |
+| .NET 9 | 1.385 / 1.385 | 1.385 / 1.385 |
+| .NET 10 | 1.385 / 1.385 | 1.385 / 1.385 |
+| .NET 11 | 1.385 / 1.385 | 1.385 / 1.385 |
+
+Insgesamt wurden 11.080 Testausführungen erfolgreich abgeschlossen.
+
+Die Native-AOT-Prüfung erfolgte unter Windows x64. Die Ergebnisse belegen keine vollständige Formatkonformität.
+
+```powershell
+dotnet run --project Tests/Documents/Documents.Tests.csproj -c Release -f net11.0
+```
+
+> [!IMPORTANT]
+> Die Entwicklungsversion 2.1.0 vereinheitlicht die Enum-Konvertierung. Ältere gespeicherte Enum-Werte können eine Migration erfordern.
+
 ## Beispiele
 
 Beispielprojekte befinden sich im Verzeichnis [`Examples`](Examples).
@@ -362,7 +379,7 @@ Bekannte Fehler, geplante Funktionen und die laufende Entwicklung werden über G
 
 [GitHub Issues](https://github.com/sachssoft/Sasodoc/issues)
 
-Bei Paketen, die als **Instabil** gekennzeichnet sind, empfiehlt es sich, die zugehörigen Issues zu prüfen, da sich deren API oder Dokumentdarstellung noch ändern kann.
+Bei bedingt stabilen Paketen empfiehlt es sich, die zugehörigen Issues vor dem produktiven Einsatz zu prüfen.
 
 Fehlerberichte und Feature-Anfragen können ebenfalls über den Issue-Tracker eingereicht werden.
 

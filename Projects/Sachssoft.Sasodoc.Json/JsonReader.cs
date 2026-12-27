@@ -135,17 +135,7 @@ public class JsonReader : FormatReader<JsonReader>
 
     private bool TryFindEnumValue<TEnum>(string value, out TEnum result) where TEnum : struct, Enum
     {
-        foreach (var enumValue in Enum.GetValues<TEnum>())
-        {
-            if (string.Equals(ConvertFieldName(enumValue.ToString()), value, StringComparison.Ordinal))
-            {
-                result = enumValue;
-                return true;
-            }
-        }
-
-        result = default;
-        return false;
+        return TryConvertEnumValue(value, out result);
     }
 
     /// <inheritdoc />

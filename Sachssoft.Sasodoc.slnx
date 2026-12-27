@@ -33,4 +33,7 @@
     <Project Path="Projects/Sachssoft.Sasodoc.Yaml/Sachssoft.Sasodoc.Yaml.csproj" />
     <Project Path="Projects/Sachssoft.Sasodoc/Sachssoft.Sasodoc.csproj" />
   </Folder>
+  <Folder Name="/Tests/">
+    <Project Path="Tests/Documents/Documents.Tests.csproj" />
+  </Folder>
 </Solution>

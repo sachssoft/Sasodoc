@@ -23,7 +23,33 @@ public class BinaryWriter : FormatWriter<BinaryWriter>
     public override BinaryWriter CreateWriter() => new(new BinaryNode(), BinaryOptions) { Options = Options };
 
     private DataIdentifier GetIdentifier(DataIdentifier identifier) => ConvertPropertyIdentifier(identifier);
-    private void Add(DataIdentifier identifier, BinaryValueType type, object? value) => _node.Entries.Add(new BinaryEntry(GetIdentifier(identifier), type, value));
+
+    /// <summary>
+    /// Adds a sequential entry or replaces an existing identified entry.
+    /// </summary>
+    /// <param name="identifier">The data identifier.</param>
+    /// <param name="type">The binary value type.</param>
+    /// <param name="value">The value to store.</param>
+    private void Add(DataIdentifier identifier, BinaryValueType type, object? value)
+    {
+        var converted = GetIdentifier(identifier);
+        var entry = new BinaryEntry(converted, type, value);
+        var entries = _node.Entries;
+
+        if (BinaryOptions.IdentifierMode != BinaryIdentifierMode.None)
+        {
+            for (int i = 0; i < entries.Count; i++)
+            {
+                if (entries[i].Identifier == converted)
+                {
+                    entries[i] = entry;
+                    return;
+                }
+            }
+        }
+
+        entries.Add(entry);
+    }
 
     /// <inheritdoc />
     public override void WriteBoolean(DataIdentifier identifier, bool value) => Add(identifier, BinaryValueType.Boolean, value);
@@ -77,7 +103,7 @@ public class BinaryWriter : FormatWriter<BinaryWriter>
     public override void WriteString(DataIdentifier identifier, string? value) => Add(identifier, value == null ? BinaryValueType.Null : BinaryValueType.String, value);
 
     /// <inheritdoc />
-    public override void WriteEnum<TEnum>(DataIdentifier identifier, TEnum value) => Add(identifier, BinaryValueType.Enum, ConvertFieldName(value.ToString()));
+    public override void WriteEnum<TEnum>(DataIdentifier identifier, TEnum value) => Add(identifier, BinaryValueType.Enum, ConvertEnumValue(value));
 
     /// <inheritdoc />
     public override void WriteObject(DataIdentifier identifier, IObjectWriter<BinaryWriter>? value, Action<BinaryWriter>? writerBefore = null)
@@ -146,7 +172,7 @@ public class BinaryWriter : FormatWriter<BinaryWriter>
     {
         if (values == null) return;
         var names = new string[values.Length];
-        for (int i = 0; i < values.Length; i++) names[i] = ConvertFieldName(values[i].ToString());
+        for (int i = 0; i < values.Length; i++) names[i] = ConvertEnumValue(values[i]);
         Add(identifier, BinaryValueType.EnumArray, names);
     }
 

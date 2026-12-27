@@ -1,3 +1,4 @@
+using YamlDotNet.Core;
 using System.Globalization;
 using YamlDotNet.RepresentationModel;
 
@@ -19,7 +20,9 @@ public class YamlReader : FormatReader<YamlReader>
     private bool TryGetScalar(DataIdentifier identifier, out string value) { if (TryGetNode(identifier, out var node) && node is YamlScalarNode scalar && scalar.Value != null) { value = scalar.Value; return true; } value = string.Empty; return false; }
     private T ReadValue<T>(DataIdentifier identifier, T fallback, Func<string, T> converter) { if (TryGetScalar(identifier, out var text)) { try { return converter(text); } catch (Exception ex) when (ex is FormatException or OverflowException or ArgumentException) { } } return fallback; }
     private T[] ReadArrayCore<T>(DataIdentifier identifier, T[]? fallback, Func<string, T> converter) { fallback ??= Array.Empty<T>(); if (!TryGetNode(identifier, out var node) || node is not YamlSequenceNode sequence) return fallback; var result = new List<T>(sequence.Children.Count); foreach (var child in sequence.Children) { if (child is YamlScalarNode scalar && scalar.Value != null) { try { result.Add(converter(scalar.Value)); continue; } catch (Exception ex) when (ex is FormatException or OverflowException or ArgumentException) { } } switch (ConversionErrorHandling) { case ConversionErrorHandling.Ignore: continue; case ConversionErrorHandling.Default: result.Add(default!); continue; case ConversionErrorHandling.Replace: case ConversionErrorHandling.Cancel: default: return fallback; } } return result.ToArray(); }
-    private bool TryFindEnumValue<TEnum>(string value, out TEnum result) where TEnum : struct, Enum { foreach (var enumValue in Enum.GetValues<TEnum>()) { if (string.Equals(ConvertFieldName(enumValue.ToString()), value, StringComparison.Ordinal)) { result = enumValue; return true; } } result = default; return false; }
+    private bool TryFindEnumValue<TEnum>(string value, out TEnum result) where TEnum : struct, Enum {
+        return TryConvertEnumValue(value, out result);
+    }
     /// <inheritdoc />
     public override bool Contains(DataIdentifier identifier) => TryGetNode(identifier, out _);
     /// <inheritdoc />
@@ -49,7 +52,21 @@ public class YamlReader : FormatReader<YamlReader>
     /// <inheritdoc />
     public override char ReadChar(DataIdentifier identifier, char fallback = default) => ReadValue(identifier, fallback, v => v.Length == 1 ? v[0] : throw new FormatException());
     /// <inheritdoc />
-    public override string? ReadString(DataIdentifier identifier, string? fallback = default) => TryGetScalar(identifier, out var value) ? value : fallback;
+    public override string? ReadString(DataIdentifier identifier, string? fallback = default)
+    {
+        if (!TryGetNode(identifier, out var node) || node is not YamlScalarNode scalar)
+        {
+            return fallback;
+        }
+
+        if (scalar.Value == null || scalar.Style == ScalarStyle.Plain &&
+            (scalar.Value.Length == 0 || scalar.Value is "~" or "null" or "Null" or "NULL"))
+        {
+            return null;
+        }
+
+        return scalar.Value;
+    }
     /// <inheritdoc />
     public override TimeSpan ReadTimeSpan(DataIdentifier identifier, TimeSpan fallback = default) => ReadValue(identifier, fallback, v => new TimeSpan(long.Parse(v, NumberStyles.Integer, CultureInfo.InvariantCulture)));
     /// <inheritdoc />

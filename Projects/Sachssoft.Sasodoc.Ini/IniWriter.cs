@@ -30,7 +30,7 @@ public class IniWriter : FormatWriter<IniWriter>
     public IniOptions IniOptions { get; }
 
     /// <inheritdoc />
-    public override IniWriter CreateWriter() => new(_document, _section, IniOptions) { Options = Options };
+    public override IniWriter CreateWriter() => new(new IniDocument(), string.Empty, IniOptions) { Options = Options };
 
     private string GetKey(DataIdentifier identifier) => ConvertPropertyIdentifier(identifier).Value;
     private string GetFieldName(string name) => ConvertFieldName(name);
@@ -91,7 +91,7 @@ public class IniWriter : FormatWriter<IniWriter>
     /// <inheritdoc />
     public override void WriteGuid(DataIdentifier identifier, Guid value) => SetValue(identifier, value.ToString("D"));
     /// <inheritdoc />
-    public override void WriteEnum<TEnum>(DataIdentifier identifier, TEnum value) => SetValue(identifier, GetFieldName(value.ToString()));
+    public override void WriteEnum<TEnum>(DataIdentifier identifier, TEnum value) => SetValue(identifier, ConvertEnumValue(value));
 
     /// <inheritdoc />
     public override void WriteObject(DataIdentifier identifier, IObjectWriter<IniWriter>? value, Action<IniWriter>? writerBefore = null)
@@ -157,7 +157,7 @@ public class IniWriter : FormatWriter<IniWriter>
     /// <inheritdoc />
     public override void WriteGuidArray(DataIdentifier identifier, Guid[]? values) => WritePrimitiveArray(identifier, values, static value => value.ToString("D"));
     /// <inheritdoc />
-    public override void WriteEnumArray<TEnum>(DataIdentifier identifier, TEnum[]? values) => WritePrimitiveArray(identifier, values, value => GetFieldName(value.ToString()));
+    public override void WriteEnumArray<TEnum>(DataIdentifier identifier, TEnum[]? values) => WritePrimitiveArray(identifier, values, value => ConvertEnumValue(value));
 
     /// <inheritdoc />
     public override void WriteObjectArray(DataIdentifier identifier, IObjectWriter<IniWriter>[]? values, Action<IniWriter>? writerBefore = null)

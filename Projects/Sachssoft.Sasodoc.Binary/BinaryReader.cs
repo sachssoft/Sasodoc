@@ -15,7 +15,18 @@ public class BinaryReader : FormatReader<BinaryReader>
         BinaryOptions = binaryOptions;
     }
 
-    internal BinaryNode Node { get => _node; set => _node = value ?? throw new ArgumentNullException(nameof(value)); }
+    /// <summary>
+    /// Gets or sets the document node and resets the sequential reading position when assigned.
+    /// </summary>
+    internal BinaryNode Node
+    {
+        get => _node;
+        set
+        {
+            _node = value ?? throw new ArgumentNullException(nameof(value));
+            _sequentialIndex = 0;
+        }
+    }
 
     /// <summary>Gets the options controlling the binary representation.</summary>
     public BinaryOptions BinaryOptions { get; }
@@ -107,7 +118,7 @@ public class BinaryReader : FormatReader<BinaryReader>
     public override TEnum ReadEnum<TEnum>(DataIdentifier identifier, TEnum fallback = default)
     {
         var entry = Find(identifier, BinaryValueType.Enum);
-        return entry?.Value is string value && Enum.TryParse<TEnum>(value, true, out var result) && (Enum.IsDefined(result) || typeof(TEnum).IsDefined(typeof(FlagsAttribute), false)) ? result : fallback;
+        return entry?.Value is string value && TryConvertEnumValue(value, out TEnum result) ? result : fallback;
     }
 
     /// <inheritdoc />
@@ -179,8 +190,22 @@ public class BinaryReader : FormatReader<BinaryReader>
     /// <inheritdoc />
     public override TEnum[] ReadEnumArray<TEnum>(DataIdentifier identifier, TEnum[]? fallback = default)
     {
-        if (Find(identifier, BinaryValueType.EnumArray)?.Value is not string[] values) return fallback ?? Array.Empty<TEnum>();
-        var result = new TEnum[values.Length]; for (int i = 0; i < values.Length; i++) if (!Enum.TryParse(values[i], true, out result[i])) return fallback ?? Array.Empty<TEnum>(); return result;
+        if (Find(identifier, BinaryValueType.EnumArray)?.Value is not string[] values)
+        {
+            return fallback ?? Array.Empty<TEnum>();
+        }
+
+        var result = new TEnum[values.Length];
+
+        for (int i = 0; i < values.Length; i++)
+        {
+            if (!TryConvertEnumValue(values[i], out result[i]))
+            {
+                return fallback ?? Array.Empty<TEnum>();
+            }
+        }
+
+        return result;
     }
 
     /// <inheritdoc />

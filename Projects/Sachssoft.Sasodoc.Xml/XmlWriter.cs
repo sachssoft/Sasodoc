@@ -92,7 +92,7 @@ public class XmlWriter : FormatWriter<XmlWriter>
     /// <inheritdoc />
     public override void WriteGuid(DataIdentifier identifier, Guid value) => SetAttribute(identifier, value.ToString("D", CultureInfo.InvariantCulture));
     /// <inheritdoc />
-    public override void WriteEnum<TEnum>(DataIdentifier identifier, TEnum value) => SetAttribute(identifier, GetFieldName(value.ToString()));
+    public override void WriteEnum<TEnum>(DataIdentifier identifier, TEnum value) => SetAttribute(identifier, XmlConvert.EncodeLocalName(ConvertEnumValue(value)));
 
     /// <inheritdoc />
     public override void WriteObject(DataIdentifier identifier, IObjectWriter<XmlWriter>? value, Action<XmlWriter>? writerBefore = null)
@@ -150,7 +150,7 @@ public class XmlWriter : FormatWriter<XmlWriter>
     public override void WriteEnumArray<TEnum>(DataIdentifier identifier, TEnum[]? values)
     {
         if (values == null) return;
-        WritePrimitiveArray(identifier, values, value => GetFieldName(value.ToString()));
+        WritePrimitiveArray(identifier, values, value => XmlConvert.EncodeLocalName(ConvertEnumValue(value)));
     }
 
     /// <inheritdoc />

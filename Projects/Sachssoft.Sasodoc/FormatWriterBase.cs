@@ -265,6 +265,10 @@ namespace Sachssoft.Documents
         /// <typeparam name="TEnum">The enumeration type.</typeparam>
         /// <param name="key">The key identifying the value.</param>
         /// <param name="value">The value to write.</param>
+        /// <remarks>
+        /// Enumeration values use the configured field naming convention and enumeration parsing options.
+        /// Enumeration representations produced by earlier versions may require migration.
+        /// </remarks>
         public void WriteEnum<TEnum>(string key, TEnum value) where TEnum : struct, Enum => WriteEnum(new DataIdentifier(key), value);
 
         /// <summary>
@@ -273,6 +277,10 @@ namespace Sachssoft.Documents
         /// <typeparam name="TEnum">The enumeration type.</typeparam>
         /// <param name="identifier">The identifier of the value.</param>
         /// <param name="value">The value to write.</param>
+        /// <remarks>
+        /// Enumeration values use the configured field naming convention and enumeration parsing options.
+        /// Enumeration representations produced by earlier versions may require migration.
+        /// </remarks>
         public abstract void WriteEnum<TEnum>(DataIdentifier identifier, TEnum value) where TEnum : struct, Enum;
 
         /// <summary>
@@ -549,6 +557,10 @@ namespace Sachssoft.Documents
         /// <typeparam name="TEnum">The enumeration type.</typeparam>
         /// <param name="key">The key identifying the array.</param>
         /// <param name="values">The values to write.</param>
+        /// <remarks>
+        /// Enumeration values use the configured field naming convention and enumeration parsing options.
+        /// Enumeration representations produced by earlier versions may require migration.
+        /// </remarks>
         public void WriteEnumArray<TEnum>(string key, TEnum[]? values) where TEnum : struct, Enum => WriteEnumArray(new DataIdentifier(key), values);
 
         /// <summary>
@@ -557,6 +569,10 @@ namespace Sachssoft.Documents
         /// <typeparam name="TEnum">The enumeration type.</typeparam>
         /// <param name="identifier">The identifier of the array.</param>
         /// <param name="values">The values to write.</param>
+        /// <remarks>
+        /// Enumeration values use the configured field naming convention and enumeration parsing options.
+        /// Enumeration representations produced by earlier versions may require migration.
+        /// </remarks>
         public abstract void WriteEnumArray<TEnum>(DataIdentifier identifier, TEnum[]? values) where TEnum : struct, Enum;
 
         /// <summary>
