@@ -20,9 +20,9 @@ Der Schwerpunkt liegt auf expliziter Serialisierung, vorhersehbarem Verhalten, E
 
 | Komponente | Status |
 |---|---|
-| Paketversion | 2.0.1 |
+| Paketversion | 2.1.0 |
 | Entwicklungsversion | 2.1.0 |
-| Veröffentlichte Zielframeworks | .NET 8, .NET 9, .NET 10 |
+| Veröffentlichte Zielframeworks | .NET 8, .NET 9, .NET 10, .NET 11 |
 | Zielframeworks der Entwicklungsversion | .NET 8, .NET 9, .NET 10, .NET 11 |
 | Core, JSON und XML | Stabil |
 | INI, YAML und Binary | Bedingt stabil |
@@ -176,7 +176,7 @@ Installiere das für dein Projekt benötigte .NET SDK. Zum Erstellen aller Zielf
 Installiere das für deine Anwendung benötigte Dokumentformat:
 
 ```sh
-dotnet add package Sachssoft.Sasodoc.Json --version 2.0.1
+dotnet add package Sachssoft.Sasodoc.Json --version 2.1.0
 ```
 
 ### Grundlegende Verwendung

@@ -19,7 +19,7 @@ All notable changes to this project will be documented in this file.
 
 </small>
 
-## Version 2.1.0 - Unreleased
+## Version 2.1.0 - 2026-12-28
 * [Feature] Add .NET 11 support to all packages and examples.
 * [Change] Unify enumeration representations across all document formats. Previously stored enumeration values may require migration.
 * [Improve] Add configurable enumeration flag separators, whitespace handling, and case sensitivity.

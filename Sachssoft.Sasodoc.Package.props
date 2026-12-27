@@ -3,12 +3,13 @@
 		<TreatWarningsAsErrors>true</TreatWarningsAsErrors>
 
 		<!-- NuGet Metadata -->
-		<VersionPrefix>2.0.1</VersionPrefix>
+		<VersionPrefix>2.1.0</VersionPrefix>
 
 		<Authors>Tobias Sachs</Authors>
 		<Copyright>© 2025-2026 Tobias Sachs (Sachssoft)</Copyright>
 
 		<PackageLicenseFile>LICENSE.md</PackageLicenseFile>
+		<PackageReadmeFile>README.md</PackageReadmeFile>
 		<PackageRequireLicenseAcceptance>false</PackageRequireLicenseAcceptance>
 
 		<PackageProjectUrl>https://github.com/sachssoft/Sasodoc</PackageProjectUrl>

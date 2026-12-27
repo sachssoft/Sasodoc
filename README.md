@@ -20,9 +20,9 @@ The library focuses on explicit serialization, predictable behavior, extensibili
 
 | Component | Status |
 |---|---|
-| Package version | 2.0.1 |
+| Package version | 2.1.0 |
 | Development version | 2.1.0 |
-| Published target frameworks | .NET 8, .NET 9, .NET 10 |
+| Published target frameworks | .NET 8, .NET 9, .NET 10, .NET 11 |
 | Development target frameworks | .NET 8, .NET 9, .NET 10, .NET 11 |
 | Core, JSON and XML | Stable |
 | INI, YAML and Binary | Conditionally stable |
@@ -176,7 +176,7 @@ Install the .NET SDK required by your project. Building all targets of the curre
 Install the document format required by your application:
 
 ```sh
-dotnet add package Sachssoft.Sasodoc.Json --version 2.0.1
+dotnet add package Sachssoft.Sasodoc.Json --version 2.1.0
 ```
 
 ### Basic usage
